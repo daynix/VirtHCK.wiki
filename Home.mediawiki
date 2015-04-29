@@ -104,7 +104,7 @@ It is possible to automate the setup of the machines and to run the tests remote
    lodctr /q
 :# If "DP WLK - Hot-Add - Device Test" fails with "Interface GUID_DEVINTERFACE_BUSENUM_TOASTER is not registered" error see this link for resolution: [[https://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/e129f9aa-6804-4927-a322-cb9ae8f354fa/dp-wlk-hotadd-device-test-verify-driver-support-for-hotadd-cpu-test-fails-on-server2012r2?forum=whck]]
 
-:# Windows 8 and Windows 2012 crashes during S4
+: '''Windows 8 and Windows 2012 crashes during S4:'''
 
 Don't for get to install MS updates:
 https://support.microsoft.com/en-us/kb/2823506?wa=wsignin1.0
