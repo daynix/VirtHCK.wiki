@@ -76,7 +76,7 @@ VirtHCK is a set of Bourne shell scripts for running Microsoft HCK (Hardware Cer
 # Disable windows firewall.
 # Make all network connections work/private.
 # Disable windows update.
-# Rename control network adapter '''MessageDevice'''.
+# Rename control network adapter '''MessageDevice''' (this specific name is important for LAN device tests!).
 # Disable screen savers, auto-locking etc.
 # Enable automatic reboot and kernel memory dump on bugcheck.
 # Activate computers (Uncomment the variable '''WORLD_NET_IFACE''' in the '''run_hck_client.sh''' script to give client machines access to the Internet).
