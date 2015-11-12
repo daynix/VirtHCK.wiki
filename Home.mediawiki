@@ -27,6 +27,11 @@ VirtHCK is a set of Bourne shell scripts for running Microsoft HCK (Hardware Cer
 :## '''network''' - Creates Client VM setup with two VirtIO NICs connected by dedicated virtual network bridge.
 :## '''storage''' - Creates Client VM setup with VirtIO block device configured as secondary storage adapter. Usually used forVirtIO Block Device adapter's drivers installation. 
 :## '''bootstorage''' - Creates Client VM setup with single VirtIO storage adapder,  VM processes boot from it.
+:# '''IS_PHYSICAL=[false|true]''' - Sets the test device type to physical - for testing physical devices. '''Currently supports network devices only.''' In case it is set to true, the following options take effect:
+:## '''ASSIGNMENT=[vfio-pci|pci-assign]''' - Sets the device assignment type. <tt>pci-assign</tt> is the old approach to device assignment in Qemu and it generally requires no configuration on the host. The <tt>vfio-pci</tt> is the newer approach, however it generally requires some configuration on the host. You can read more about that here: https://www.suse.com/documentation/sles-12/book_virt/data/cha_qemu_running_devices.html#kvm_vfio.
+:## '''CLIENT1_HOST_ADDRESS''' - The physical PCI address of the device on the host for client 1. Obtained from <code>lspci</code> output.
+:## '''CLIENT2_HOST_ADDRESS''' - Same as above, for client 2.
+:# '''MACHINE_TYPE''' - For example: pc, q35, or their variants. The full list of machine types available in Qemu can be obtained by running: <code><The current Qemu binary> -machine help</code>.
 
 :# '''VIDEO_TYPE=[VNC|SPICE]''' - Sets RDC protocol for VirtHCK VMs.
 :# '''STUDIO_IMAGE/CLIENT1_IMAGE/CLIENT2_IMAGE''' - Virtual Machines image names
