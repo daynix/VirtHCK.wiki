@@ -112,7 +112,7 @@ It is possible to automate the setup of the machines and to run the tests remote
 
 === Troubleshooting ===
 # Test logs can be found on the client machines in C:\WLK\JobsWorkingDir\WLKSvc.txt.
-# In case that test fails with the message: "Waiting for computer to be assigned". Make sure the client is running with at least 4G and 4 cores.
+# In case that test fails with the message: "Waiting for computer to be assigned". Make sure the client is running with at least 4G and 4 cores and check logs on clients for more possible causes.
 : '''Windows 8 and Windows 2012 crashes during S4:'''
 
 : '''Windows 8 and Windows 2012 crashes during S4:'''
