@@ -116,5 +116,5 @@ It is possible to automate the setup of the machines and to run the tests remote
 # Windows 8 and Windows 2012 crashes during S4: Don't forget to install MS updates https://support.microsoft.com/en-us/kb/2823506?wa=wsignin1.0 and https://support.microsoft.com/en-us/kb/2822241
 # In case that test fails with the message "WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address" then follow these steps:
 ## configure an IPV6 address to the NIC under test in the client machine.(random address)
-## When running a certain test , you can pass parameters to the test. One of those parameters is called: "WDTFREMOTESYSTEM". Set it to be the Controller's IPV6 address.
+## When running a certain test , you can pass parameters to the test. One of those parameters is called: "WDTFREMOTESYSTEM". Set it to loopback IPV6 address (::1).
 ## Run the test. The test shouldn't fail now because of this issue.
