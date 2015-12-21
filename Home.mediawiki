@@ -1,126 +1,229 @@
 === About VirtHCK ===
-VirtHCK is a set of Bourne shell scripts for running Microsoft HCK (Hardware Certification Kit) tests for variety of Windows drivers. It creates isolated virtual network environment for HCK Studio (Controller) and HCK Client virtual machines (VMs) running on top of QEMU-KVM and allows to run all kind of HCK tests in automated manner.
+
+VirtHCK is a set of shell scripts for running Microsoft HCK (Hardware
+Certification Kit) tests for a variety of Windows drivers, in a VM (virtual
+machines) environment. It creates an isolated virtual network environment for
+HCK Controller and Clients' virtual machines, running on top of QEMU-KVM and
+allows to run various HCK tests in an automated manner.
+
+Moreover, the preparation of the new VMs for HCK functionality, and the
+installation of the HCK Controller and Clients themselves, can be automated
+using the auxiliary scripts found under [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup''']
+(along with the corresponding documentation).
+
+Overall, such a setup in a virtualized environment allows enormous flexibility
+regarding the properties of the machines, the operating systems installed on
+them, and the ease of switching between them - far above and beyond a physical
+setup. Additionally, fast recovery from OS corruption is possible (just delete
+the current disk image and use one from a backup!) and the results are
+expected to be very consistent - no physical hardware that may malfunction
+is involved (except, possibly the tested device itself, if it is indeed
+physical).
+
 === VirtHCK Initial Setup ===
-# Create QEMU VM for Studio (Controller).
-:* Empty images can be created by running: <code>qemu-img create -f qcow2 <IMAGE NAME>.qcow2 500G</code>
-# Create two QEMU VM for VM clients, use '''HCK-Client1''' prefix for first client image and '''HCK-Client2''' for second one. 
-# Checkout VirtHCK to your root directory.
-# Create '''images/''' directory in your root directory and move the images created in p.1 p.2 into it.
-# Update '''STUDIO_IMAGE/CLIENT1_IMAGE/CLIENT2_IMAGE''' variables in '''hck_setup.cfg'''.
+
+# Clone VirtHCK to your home directory:
+#:<code>git clone https://github.com/daynix/VirtHCK.git</code>
+# Create a QEMU VM image for the HCK Controller:
+#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-Controller-<OS NAME>.qcow2 500G</code>
+# Create two QEMU VM images for the HCK Clients:
+#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-CL1-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-CL2-<OS NAME>.qcow2 500G</code>
+# Update the '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', and '''CLIENT2_IMAGE''' variables in '''VirtHCK/hck_setup.cfg'''.
+# Update the '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', and '''CLIENT2_EXTRA''' variables with the paths to the Windows installation DVD ISO (can be the same path for all).
+#* Do not forget to comment these variables after the installation is done!
+# Modify additional parameters in '''VirtHCK/hck_setup.cfg''', as needed. Refer to their description [https://github.com/daynix/VirtHCK/wiki/Home/#VirtHCKhck_setupcfg '''below'''].
+#* Pay attention that the value of '''WORLD_BR_NAME''' corresponds to the bridge name on your machine.
+#* Also, if several VirtHCK setups are to be used, make sure that the '''UNIQUE_ID''' is truly unique.
 # Run VirtHCK Setup by: '''sudo ./VirtHCK/hck.sh'''.
-# Install Microsoft HCK Studio and Clients software according to Microsoft documentation [http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx '''Windows HCK Getting Started'''] and following '''Checklist for a new client VM''' chapter of this document.
-=== Directory tree ===
-* '''VirtHCK/''' - Directory of all scripts, supposed to run in Linux environment.
-* '''VirtHCK/guest_tools/''' - Directory for scripts required for Windows guests.
-* '''images/''' - Directory where VM's images should be located. 
-=== Scripts Description ===
-* '''VirtHCK/hck.sh''' '''''[ st | c1 | c2 ] [ c1 | c2] [ c2 ]'''''
-: Main script for VirtHCK environment start up, starts up one Studio and two Client VMs. When started, shows current VirtHCK environment configuration and monitors VMs stratup. Could be executed with parameters which specifies VMs to run:
-:* st - Start HCK Studio VM
-:* c1 - Start HCK Client 1 VM
-:* c2 - Start HCK Client 2 VM
-* '''VirtHCK/hck_setup.cfg'''
-: VirtHCK Setup Configuration File required by scripts for environment configuration and VM start up parameters, should be configured accordingly to required HCK setup.
-: Below are listed important configurable variables in order of appearance:
-:# '''UNIQUE_ID=[1-60]''' - Unique ID for current VirtHCK setup, used for creation of most environment instances like: virtual network bridges, virtual NIC MAC addresses, virtual machine UUIDs. Its very important to set this variable with unique number for each running VirtHCK setup in order to avoid system collisions.
-:# '''QEMU_BIN=[qemu-kvm]''' - QEMU application name.
-:# '''TEST_DEV_TYPE=[network|storage|bootstorage]''' - Defines VM hardware configuration for VirtHCK Clients:
-:## '''network''' - Creates Client VM setup with two VirtIO NICs connected by dedicated virtual network bridge.
-:## '''storage''' - Creates Client VM setup with VirtIO block device configured as secondary storage adapter. Usually used forVirtIO Block Device adapter's drivers installation. 
-:## '''bootstorage''' - Creates Client VM setup with single VirtIO storage adapder,  VM processes boot from it.
-:# '''IS_PHYSICAL=[false|true]''' - Sets the test device type to physical - for testing physical devices. '''Currently supports network devices only.''' In case it is set to true, the following options take effect:
-:## '''ASSIGNMENT=[vfio-pci|pci-assign]''' - Sets the device assignment type. <tt>pci-assign</tt> is the old approach to device assignment in Qemu and it generally requires no configuration on the host. The <tt>vfio-pci</tt> is the newer approach, however it generally requires some configuration on the host. You can read more about that here: https://www.suse.com/documentation/sles-12/book_virt/data/cha_qemu_running_devices.html#kvm_vfio.
-:## '''CLIENT1_HOST_ADDRESS''' - The physical PCI address of the device on the host for client 1. Obtained from <code>lspci</code> output.
-:## '''CLIENT2_HOST_ADDRESS''' - Same as above, for client 2.
-:# '''MACHINE_TYPE''' - For example: pc, q35, or their variants. The full list of machine types available in Qemu can be obtained by running: <code><The current Qemu binary> -machine help</code>.
+# Connect to the machines' display using VNC or Spice (the correct port will be shown in the summary on screen), and install Windows, as usual.
+# Prepare the machines for HCK Controller/Studio/Clients installation, and install them.
+#* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see the corresponding documentation there.
+#* Or, it can be performed manually, as described in [https://github.com/daynix/VirtHCK/wiki/Home/_edit#Checklist_for_a_New_Controller_VM '''Checklist for a New Controller VM'''] and in [https://github.com/daynix/VirtHCK/wiki/Home/_edit#Checklist_for_a_New_Client_VM '''Checklist for a New Client VM'''].
+# For additional information on HCK, please refer to [http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx '''Microsoft's documentation'''].
 
-:# '''VIDEO_TYPE=[VNC|SPICE]''' - Sets RDC protocol for VirtHCK VMs.
-:# '''STUDIO_IMAGE/CLIENT1_IMAGE/CLIENT2_IMAGE''' - Virtual Machines image names
-:# '''CLIENT_CPUS=[2|4]''' - Amount of CPU cores for each client VM, amount of two is recommended, in order to reduce payload on host, but some HCK test suits require at least 4 cores.
-:# '''CLIENT_MEMORY=[1G|2G|...]''' - Sets client's VM physical memory size.
-:# '''WORLD_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set type of NIC for Studio/Client VM by which it connected to Internet. 
-:# '''CTRL_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set type of NIC for Studio/Client VM by which it attached to internal network dedicated for Studio-Client interconnection.
-:# '''STUDIO_EXTRA/CLIENT1_EXTRA/CLIENT2_EXTRA''' - Variables used for extra VM settings, like CD-ROM attachment, alternate BIOS image path, etc.
-:# '''SHARE_ON_HOST''' - A directory on the host machine that will be available as an SMB share on the guest HCK Controller and '''can''' be made available on the guest HCK Clients as well, by placing a file named '''USE_SHARE''' in it. The default location is: '''VirtHCK/SMB_SHARE'''. Setting '''SHARE_ON_HOST''' to '''false''' will disable the SMB share on all guests.
-:#* Notice, that while very useful to have for installation and sharing purposes, it is better to disable this share on the '''clients''' before running the tests (especially the network-related ones). This is done by deleting the file named '''USE_SHARE''' in this directory, and shutting down the clients (on the next startup the share will be disabled on them, but still will be available on the Controller).
-* '''VirtHCK/run_hck_studio.sh'''
-: This script is executed from '''hck.sh''' and starts up Studio VM, which configured accordingly to settings from '''hck_setup.cfg'''.
-* '''VirtHCK/run_hck_client.sh'''
-: This script is executed from '''hck.sh''' and starts up Client VMs, which configured accordingly to settings from '''hck_setup.cfg'''.
-* '''VirtHCK/hck_ctrl_bridge_ifup.sh'''
-: This script is executed by QEMU, it creates virtual network bridge on host for HCK Studio-Client interconnection.
-* '''VirtHCK/hck_test_bridge_ifup.sh'''
-: This script is executed by QEMU, it creates virtual network bridge on host for HCK Network card test suite. 
-* '''VirtHCK/hck_world_bridge_ifup.sh'''
-: This script is executed by QEMU, it creates virtual network bridge on host for HCK Studio VM in order to connect it to Internet.
-* '''VirtHCK/guest_tools/run_hck_studio.bat'''
-: This script should be executed on Windows Studio guest in order to start HCK Studio. It disconnects guest from Internet before HCK Studio run and connects again after Studio exit. Update adapter name parameter accordingly to Device Manager name for '''WORLD_NET_DEVICE''' adapter from '''run_hck_studio.hck'''.
-* '''VirtHCK/guest_tools/enable_world_network.bat'''
-: This script could be executed on Windows Studio guest in order to enable Internet connection during HCK Studio run. Update adapter name parameter accordingly to Device Manager name for '''WORLD_NET_DEVICE''' adapter from '''run_hck_studio.hck'''.
-* '''VirtHCK/guest_tools/install_cert.bat''' '''''TestCert.cer'''''
-: This script should be run with Administrator priveleges and helps to install test certificate on Client VM, it requires certificate file and '''certmgr.exe''' console application from WinDDK/WDK in script's directory, '''certmgr.exe''' is usually located in:­­­
-::* ''C:\Program Files (x86)\Windows Kits\8.0\bin\x86 - for 32-bit OS''
-::* ''C:\Program Files (x86)\Windows Kits\8.0\bin\x64 - for 64-bit OS''
-=== Checklist for a new studio VM ===
-# Install a VMs with Windows 2008R2 OS (with min. 1 GB of RAM).
-# Set IP address for control adapter - '''192.168.100.1'''. Also possibly IPv6: '''2001:470:27:37e::1'''
-# Disable windows firewall.
-# Make all network connections work/private.
-# Disable windows update.
-# Disable screen savers, auto-locking etc.
-# Rename control network adapter '''Control'''.
-# Rename computer to HCK-STUDIO.
+=== Directory Tree ===
+
+* '''VirtHCK/''' - Directory with all the scripts.
+* '''VirtHCK/guest_tools/''' - Directory with auxiliary scripts, needed for automation and configuration tasks, but not for running VirtHCK.
+* '''images/''' - Directory where the VMs' images should be located.
+* '''SMB_SHARE/''' - Directory that will be used as a Samba share, to transfer files between the Controller, Clients, and the host.
+
+=== Scripts' Description ===
+
+====VirtHCK/hck.sh====
+
+* Usage:
+*:<code>VirtHCK/hck.sh [ st | c1 | c2 ] [ c1 | c2] [ c2 ]</code>
+
+This is the main script for VirtHCK environment start up. It starts the
+Controller, and the two Client VMs. When started, the current VirtHCK
+environment configuration will be shown in a summary on screen.
+
+This script can be executed with parameters, that specify which VMs to run:
+* <code>st</code> - Start the HCK Controller VM.
+* <code>c1</code> - Start the HCK Client 1 VM.
+* <code>c2</code> - Start the HCK Client 2 VM.
+
+By default, the virtual machines will '''auto-respawn''' - they will turn on
+immediately after being shut down. This is necessary for some of the HCK
+tests. When you wish to actually shut the machines down (like when you want to
+terminate the setup) press '''enter''' in the terminal window where
+'''hck.sh''' was run, and this will keep the machines off when they are turned
+off.
+
+====VirtHCK/hck_setup.cfg====
+
+This is the VirtHCK Setup Configuration File, required by scripts for
+environment configuration and VM startup parameters. It should be configured
+accordingly to required HCK setup.
+
+=====Configurable variables in hck_setup.cfg=====
+
+# '''UNIQUE_ID=[1-80]''' - Unique ID of the current VirtHCK setup, used for the creation of unique values for: virtual NIC MAC addresses, virtual machine UUIDs, etc. It is very important to set this variable to a unique number for each running VirtHCK setup, in order to avoid system collisions.
+# '''QEMU_BIN''' - QEMU executable path.
+# '''TEST_DEV_TYPE''', '''TEST_DEV_NAME''', '''TEST_DEV_EXTRA''' - Define the VM hardware for testing. Several preconfigured device types are available and commented out. The preconfigured device names are the most frequently used devices for their type. The third variable enables to add extra device parameters, if needed.
+# '''IS_PHYSICAL=[false|true]''' - Sets the test device type to physical - for testing physical devices. '''Currently supports network devices only.'''
+#:In case it is set to true, the following options take effect:
+## '''ASSIGNMENT=[vfio-pci|pci-assign]''' - Sets the device assignment type.
+##*<code>pci-assign</code> is the old approach to device assignment in Qemu, and it generally requires no configuration on the host.
+##*<code>vfio-pci</code> is the newer approach, however it generally requires some configuration on the host. You can read more about that topic [https://www.suse.com/documentation/sles-12/book_virt/data/cha_qemu_running_devices.html#kvm_vfio '''here'''].
+## '''CLIENT1_HOST_ADDRESS''', '''CLIENT2_HOST_ADDRESS''' - The physical PCI address of the device on the host for clients 1 &amp; 2. Obtained from the <code>lspci</code> output.
+# '''MACHINE_TYPE''' - For example: pc, q35, or their variants. The full list of machine types that are available in Qemu can be obtained by running:
+#:<code><The current Qemu binary> -machine help</code>.
+# '''VIDEO_TYPE=[VNC|SPICE]''' - Sets RDC protocol for VirtHCK VMs.
+# '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', '''CLIENT2_IMAGE''' - Virtual Machines' image names.
+# '''CLIENT_CPUS''' - Amount of vCPU cores for each client VM. Some HCK tests require at least 4 cores.
+# '''CLIENT_MEMORY''' - Sets client's VM memory size. At least 4G is required for some HCK tests, but other tests may fail if the value is over 3G.
+# '''WORLD_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set the type of NIC for external Internet connection.
+# '''CTRL_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set the type of dedicated NIC for internal network (Controller-Client) interconnection.
+# '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', '''CLIENT2_EXTRA''' - Variables used for extra VM settings, like CD-ROM attachment, alternate BIOS image path, etc.
+# '''SHARE_ON_HOST''' - A directory on the host machine, that will be available as a Samba share on the HCK Controller and '''can''' be made available on the HCK Clients as well, by placing a file named '''USE_SHARE''' in it. The default location is: '''VirtHCK/SMB_SHARE'''. Setting '''SHARE_ON_HOST''' to '''false''' will disable the SMB share on both the Controller and the Clients.
+#* Before testing a network device, please make sure that the SMB share is '''disabled''' on the Clients: if a file named '''USE_SHARE''' was present in this directory, delete it, and shut down the Clients (do not reboot - actually shut them down). When the clients will boot again (by auto spawning or manually) the share will not be available on them (but will be on the Controller).
+
+====VirtHCK/run_hck_studio.sh====
+
+This script is executed from '''hck.sh''', and starts up the Controller
+(Studio) VM, which is configured according to the settings from
+'''hck_setup.cfg'''.
+
+====VirtHCK/run_hck_client.sh====
+
+This script is executed from '''hck.sh''', and starts up Client VMs, which
+are configured according to the settings from '''hck_setup.cfg'''.
+
+====VirtHCK/hck_ctrl_bridge_ifup.sh====
+
+This script is executed by QEMU, it creates a virtual network bridge on the
+host, for the Controller-Client interconnection.
+
+====VirtHCK/hck_test_bridge_ifup.sh====
+
+This script is executed by QEMU, it creates a virtual network bridge on the
+host, for the NIC under test.
+
+====VirtHCK/hck_world_bridge_ifup.sh====
+
+This script is executed by QEMU, it creates a virtual network bridge on the
+host, for the VMs to connect to the Internet.
+
+====VirtHCK/guest_tools/run_hck_studio.bat====
+
+This script should be executed on the HCK Controller, to start the HCK Studio.
+It disconnects the Controller from the Internet before the HCK Studio is run,
+and connects it again after the Studio closed.
+Update the adapter name parameter accordingly to the interface name of the
+outbound NIC on the Controller.
+
+====VirtHCK/guest_tools/enable_world_network.bat====
+
+This script could be executed on the Controller in order to enable Internet
+connection during the HCK Studio run.
+Update the adapter name parameter accordingly to the interface name of the
+outbound NIC on the Controller.
+
+====VirtHCK/guest_tools/install_cert.bat====
+
+* Usage:
+*:<code>install_cert.bat TestCert.cer</code>
+
+This script helps to install a test certificate on a Client VM. It should be
+run with Administrator privileges. It requires a certificate file, and the
+'''certmgr.exe''' console application from WinDDK/WDK in script's directory.
+'''certmgr.exe''' is usually located in:
+* ''C:\Program Files (x86)\Windows Kits\&lang;ver. number&rang;\bin\x86'' - for a 32-bit OS
+* ''C:\Program Files (x86)\Windows Kits\&lang;ver. number&rang;\bin\x64'' - for a 64-bit OS
+
+=== Checklist for a New Controller VM ===
+
+* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see documentation there. Manual instructions are provided below:
+
+# Install a VM with Windows 2012 OS (with min. 2 GB of RAM).
+# Set a static IP address for the control adapter - '''192.168.100.1'''.
+# Disable the Windows Firewall.
+# Make all the network connections work/private.
+# Disable Windows Update.
+# Disable the screen saver, auto-locking, and auto-sleep.
+# Rename the control network adapter to '''Control'''.
+# Rename the computer to HCK-STUDIO.
 # Activate OS.
-# Install HCK according to MS recommendations http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx
-# Download the HCK Filters from here: https://msdn.microsoft.com/en-us/library/windows/hardware/hh998024.aspx, extract the UpdateFilters.sql file from the downloaded .cab archive, put it under the '''C:\Program Files (x86)\Windows Kits\'''[version]'''\Hardware Certification Kit\Controller''' directory ([version] = HCK version) and run the updatefilters.exe file there.
-# Pack and put to archive directory.
+# Install the HCK Controller according to [http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx '''Microsoft's recommendations'''].
+# Download the HCK Filters from [https://msdn.microsoft.com/en-us/library/windows/hardware/hh998024.aspx '''here'''], extract the UpdateFilters.sql file from the downloaded .cab archive, put it under the ''C:\Program Files (x86)\Windows Kits\&lang;ver. number&rang;\Hardware Certification Kit\Controller'' directory (''&lang;ver. number&rang;'' = HCK version) and run the ''updatefilters.exe'' file there.
+# Map the Samba share (''\\192.168.101.1\qemu'') as a network drive '''X:'''.
+# Shut down the machine (verify it didn't respawn) and then compress the image and put it to the archive directory.
 
-=== Checklist for a new client VM ===
-# Install a pair of VMs with target OS ('''VMs to be installed separately, not copied''').
-# Minimal amount of RAM should be 4 GB.
-# Set IP addresses for control adapters (Client 1 - '''192.168.100.2''', Client 2 - '''192.168.100.3'''). Possibly, set IPv6 addresses as well (Client 1 - '''2001:470:27:37e::2''', Client 2 - '''2001:470:27:37e::3''').
+=== Checklist for a New Client VM ===
+
+* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see documentation there. Manual instructions are provided below:
+
+# Install a pair of VMs with the target OS ('''the VMs should be installed separately, not copied'''). Min. amount of RAM per VM: 4 GB. ''Note: for some tests max. 3 GB is needed.''
+# Activate the computers. (External network access of Clients is required here and ONLY here. It is enabled automatically only when the images are being installed).
+# Set static IP addresses for the control adapters (Client 1: '''192.168.100.2''', Client 2: '''192.168.100.3''').
 # Rename control network adapter to '''MessageDevice''' (this specific name is important for LAN device tests!).
-# Disable windows firewall.
-# Make all network connections work/private.
-# Disable windows update.
-# Disable screen savers, auto-locking etc.
+# Disable the Windows Firewall.
+# Make all the network connections work/private.
+# Disable Windows Update.
+# Disable the screen saver, auto-locking, and auto-sleep.
 # Enable automatic reboot and kernel memory dump on bugcheck.
-# Activate computers (Uncomment the variable '''WORLD_NET_IFACE''' in the '''run_hck_client.sh''' script to give client machines access to the Internet).
-# Rename computers (Client 1 - '''CL1-~OS~''', Client 2 - '''CL2-~OS~'''). Instead of the suggested reboot, shut the machines down, and run '''hck.sh''' again, so that the machines will have internet access for activation. Do not forget to comment back '''WORLD_NET_IFACE''' in '''run_hck_client.sh''' afterward, and re-run again before testing.
-# Install HCK client SW from \\HCK-STUDIO\HCKInstall\Client\setup.exe
-# Install test signing certificates (64-bit OSes) by script '''guest_tools/install_cert.bat'''.
+# Rename the computers (Client 1: '''CL1-&lang;OS&rang;''', Client 2: '''CL2-&lang;OS&rang;''').
+# Install the HCK Client from ''\\HCK-STUDIO\HCKInstall\Client\setup.exe'' (the Controller VM needs to be on at this stage).
+# ''Optional:'' Install the test signing certificates (64-bit OSes) by the script ''guest_tools/install_cert.bat''.
 # Install the drivers for the device being tested.
-# Run at least one test and verify it passes ('''Important:''' at this stage HCK creates additional users and configures automatic login, make sure this stage passes before moving to further steps).
-# Map '''\\HCK-STUDIO\Share''' as a network drive '''(Z:)'''.
-# Create device manager icon on desktop.
-# Pack and put to archive directory.
+# Run at least one test and verify it passes ('''Important:''' at this stage the HCK finalizes the configuration - it is necessary).
+# Map the Samba share (''\\192.168.101.1\qemu'') as a network drive '''X:'''.
+# Create a device manager icon on the desktop.
+# Shut down the machines (verify they didn't respawn), compress their images, and put them to the archive directory.
 
-=== VirtHCK Setup Automation and Remote Testing ===
-It is possible to automate the setup of the machines and to run the tests remotely, or from the host machine. For more information, please read the documentation of RemoteHCK: https://github.com/daynix/VirtHCK/tree/master/guest_tools/RemoteHCK.
+=== VirtHCK Automation and Remote Testing ===
+
+It is possible to automate the tests and to run them remotely, or from the
+host machine. For more information, please read the documentation of
+[https://github.com/daynix/VirtHCK/tree/master/guest_tools/RemoteHCK '''RemoteHCK'''].
 
 === Test Requirements and Recommendations ===
 
-:# Set '''UNSAFE_CACHE=on''' for fast '''VM''' installation from '''iso'''. Note, if host fail during installation with '''UNSAFE_CACHE=on''' it might end with corrupted '''VM''' image.
-: '''storage:'''
-:# VM Client image should be at least 30GB.
+====Fast Installation====
 
-:# HCK "Crashdump Support Test" requires Client VM internet connection in order to load debug symbols from Microsoft Symbol Server (http://msdl.microsoft.com/download/symbols).
-:# If "Disk Stress" or/and "Disk Verification" tests fails with Performance counters warnings on Client. Update registry performance counters values, run in admin command prompt next two commands:
-   lodctr /r
-   lodctr /q
-:# If "DP WLK - Hot-Add - Device Test" fails with "Interface GUID_DEVINTERFACE_BUSENUM_TOASTER is not registered" error see this link for resolution: [[https://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/e129f9aa-6804-4927-a322-cb9ae8f354fa/dp-wlk-hotadd-device-test-verify-driver-support-for-hotadd-cpu-test-fails-on-server2012r2?forum=whck]]
+* '''UNSAFE_CACHE''' can be set to '''on''' in '''hck_setup.cfg''' for faster VM installation '''ONLY'''. Do not forget to set it to '''off''' after the installation, '''or the VM images may become corrupted!'''
+
+====Storage Tests====
+
+* The HCK Client images should be at least 30 GB in size.
+* The HCK "Crashdump Support Test" requires Client VM Internet connection in order to load the debug symbols from [http://msdl.microsoft.com/download/symbols '''Microsoft's Symbol Server''']. It can be enabled manually, in the '''run_hck_client.sh''' script. Do not forget to turn it off when done!
+* If "Disk Stress" and/or "Disk Verification" tests fail with performance counters warnings on the Client, update the registry performance counters' values: run the following in the command prompt, as the Administrator:
+*:<code>lodctr /r</code>
+*:<code>lodctr /q</code>
+* If the "DP WLK - Hot-Add - Device Test" fails with "Interface GUID_DEVINTERFACE_BUSENUM_TOASTER is not registered" error, see [https://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/e129f9aa-6804-4927-a322-cb9ae8f354fa/dp-wlk-hotadd-device-test-verify-driver-support-for-hotadd-cpu-test-fails-on-server2012r2?forum=whck '''this link'''] for the resolution.
 
 === Troubleshooting ===
-# Test logs can be found on the client machines in C:\WLK\JobsWorkingDir\WLKSvc.txt.
-# In case that test fails with the message: "Waiting for computer to be assigned". Make sure the client is running with at least 4G and 4 cores and check logs on clients for more possible causes.
-# Windows 8 and Windows 2012 crashes during S4: Don't forget to install MS updates https://support.microsoft.com/en-us/kb/2823506?wa=wsignin1.0 and https://support.microsoft.com/en-us/kb/2822241
-# In case that test fails with the message "WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address" then follow these steps:
-## configure an IPV6 address to the NIC under test in the client machine.(random address)
-## When running a certain test , you can pass parameters to the test. One of those parameters is called: "WDTFREMOTESYSTEM". Set it to link local IPV6 address of the support machine.
-## Run the test. The test shouldn't fail now because of this issue.
-# In case the test "multiple processor group device" is stuck for a long period of time, check the target client. In case the client's NIC adapter (that is not under test) has no network connection, then run the following commands in the cmd as an administrator:
-<pre>
-bcdedit.exe /set groupsize 64 
-bcdedit.exe /set maxgroup off 
-bcdedit.exe /set groupaware off 
-</pre>
+
+* The test logs can be found on the Client machines, in ''C:\WLK\JobsWorkingDir\WLKSvc.txt''.
+* In the case that a test fails with the message: "Waiting for computer to be assigned", make sure that the client is running with at least 4G RAM, and 4 cores. Also check the logs on the clients, for other possible causes.
+* If Windows crashes during tests that involve hibernation (S4), try to install MS updates [https://support.microsoft.com/en-us/kb/2823506 '''KB2823506'''] and [https://support.microsoft.com/en-us/kb/2822241 '''KB2822241''']. Or, run these tests with 3G or RAM.
+* In the case that a test fails with the message: "WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address" then follow these steps:
+*# Set an IPv6 address to the NIC under test in the Client machines (random addresses).
+*# Set the test parameter "WDTFREMOTESYSTEM" to the IPv6 address of the second client (not the one this test will run on).
+* In case that the test "Multiple processor group device" is stuck for a long period of time, check the target Client. In case that the Client's MessageDevice NIC has no network connection, then run the following commands in the command line, as the Administrator:
+*:<code>bcdedit.exe /set groupsize 64</code>
+*:<code>bcdedit.exe /set maxgroup off</code>
+*:<code>bcdedit.exe /set groupaware off</code>
