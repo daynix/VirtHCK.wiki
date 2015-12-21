@@ -39,7 +39,7 @@ physical).
 # Connect to the machines' display using VNC or Spice (the correct port will be shown in the summary on screen), and install Windows, as usual.
 # Prepare the machines for HCK Controller/Studio/Clients installation, and install them.
 #* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see the corresponding documentation there.
-#* Or, it can be performed manually, as described in [https://github.com/daynix/VirtHCK/wiki/Home/_edit#Checklist_for_a_New_Controller_VM '''Checklist for a New Controller VM'''] and in [https://github.com/daynix/VirtHCK/wiki/Home/_edit#Checklist_for_a_New_Client_VM '''Checklist for a New Client VM'''].
+#* Or, it can be performed manually, as described in [https://github.com/daynix/VirtHCK/wiki/Home/#Checklist_for_a_New_Controller_VM '''Checklist for a New Controller VM'''] and in [https://github.com/daynix/VirtHCK/wiki/Home/#Checklist_for_a_New_Client_VM '''Checklist for a New Client VM'''].
 # For additional information on HCK, please refer to [http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx '''Microsoft's documentation'''].
 
 === Directory Tree ===
