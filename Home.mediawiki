@@ -220,9 +220,14 @@ host machine. For more information, please read the documentation of
 * The test logs can be found on the Client machines, in ''C:\WLK\JobsWorkingDir\WLKSvc.txt''.
 * In the case that a test fails with the message: "Waiting for computer to be assigned", make sure that the client is running with at least 4G RAM, and 4 cores. Also check the logs on the clients, for other possible causes.
 * If Windows crashes during tests that involve hibernation (S4), try to install MS updates [https://support.microsoft.com/en-us/kb/2823506 '''KB2823506'''] and [https://support.microsoft.com/en-us/kb/2822241 '''KB2822241''']. Or, run these tests with 3G or RAM.
-* In the case that a test fails with the message: "WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address" then follow these steps:
-*# Set an IPv6 address to the NIC under test in the Client machines (random addresses).
-*# Set the test parameter "WDTFREMOTESYSTEM" to the IPv6 address of the second client (not the one this test will run on).
+* In a case that a networking device test fails with the message:
+*:<code>WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address</code>
+*:Follow these steps:
+*# Set an IPv6 address to the NIC under test on the Client machine (a random address, ''e.g.'': fd00::0:0:0:0:0:2).
+*# Set the test parameter <code>WDTFREMOTESYSTEM</code> to the Link-local IPv6 Address of the second client (you can see this address on the other client, under ''Status'' &rarr; ''Details'' of its NIC). Alternatively, set the default gateway of the device under test to that address.
+* In a case of an error that says:
+*:<code>... had too many consecutive timeouts while pinging the gateway address or the remote system IP address ...</code>
+*:Just the second step of the above will suffice to solve the problem.
 * In case that the test "Multiple processor group device" is stuck for a long period of time, check the target Client. In case that the Client's MessageDevice NIC has no network connection, then run the following commands in the command line, as the Administrator:
 *:<code>bcdedit.exe /set groupsize 64</code>
 *:<code>bcdedit.exe /set maxgroup off</code>
