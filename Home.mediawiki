@@ -224,11 +224,11 @@ host machine. For more information, please read the documentation of
 *:<code>WDTF_SIMPLE_IO : NetworkSimpleIO.Network.1 SetTarget() ERROR : NetworkPlugin: SetTarget() - The network interface does not have an IPv6 address</code>
 *:Follow these steps:
 *# Set an IPv6 address to the NIC under test on the Client machine (a random address, ''e.g.'': fd00::0:0:0:0:0:2).
-*# Set the test parameter <code>WDTFREMOTESYSTEM</code> to the Link-local IPv6 Address of the second client (you can see this address on the other client, under ''Status'' &rarr; ''Details'' of its NIC). Alternatively, set the default gateway of the device under test to that address.
-* In a case of an error that says:
+*# Set the test parameter <code>WDTFREMOTESYSTEM</code> (you'll be prompted for it when scheduling the tests that require it) to the Link-local IPv6 Address of the support client (you can see this address on the support client's Networking Interfaces panel, under ''Status'' &rarr; ''Details'' of the support device NIC). Alternatively, set the default gateway of the device under test to that address.
+* In a case of the following error:
 *:<code>... had too many consecutive timeouts while pinging the gateway address or the remote system IP address ...</code>
 *:Just the second step of the above will suffice to solve the problem.
-* In case that the test "Multiple processor group device" is stuck for a long period of time, check the target Client. In case that the Client's MessageDevice NIC has no network connection, then run the following commands in the command line, as the Administrator:
-*:<code>bcdedit.exe /set groupsize 64</code>
-*:<code>bcdedit.exe /set maxgroup off</code>
+* In case that the test "Multiple processor group device" is stuck for a long period of time, check the target Client. In case that the Client's MessageDevice NIC has no network connection, or is connecting and disconnecting repeatedly, then run the following commands, as the Administrator, and reboot afterwards:
 *:<code>bcdedit.exe /set groupaware off</code>
+*:<code>bcdedit.exe /deletevalue groupsize</code>
+*: After that, this test should pass '''after''' applying the latest HCK filters.
