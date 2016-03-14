@@ -91,12 +91,14 @@ accordingly to required HCK setup.
 ## '''CLIENT1_HOST_ADDRESS''', '''CLIENT2_HOST_ADDRESS''' - The physical PCI address of the device on the host for clients 1 &amp; 2. Obtained from the <code>lspci</code> output.
 # '''MACHINE_TYPE''' - For example: pc, q35, or their variants. The full list of machine types that are available in Qemu can be obtained by running:
 #:<code><The current Qemu binary> -machine help</code>.
+# '''BOOT_ORDER''' - Sets boot order preferences. For more info on Qemu's <-boot> parameter, you can checkout the Qemu documentation [http://wiki.qemu.org/download/qemu-doc.html '''here'''].
 # '''VIDEO_TYPE=[VNC|SPICE]''' - Sets RDC protocol for VirtHCK VMs.
 # '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', '''CLIENT2_IMAGE''' - Virtual Machines' image names.
 # '''CLIENT_CPUS''' - Amount of vCPU cores for each client VM. Some HCK tests require at least 4 cores.
 # '''CLIENT_MEMORY''' - Sets client's VM memory size. At least 4G is required for some HCK tests, but other tests may fail if the value is over 3G.
 # '''WORLD_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set the type of NIC for external Internet connection.
 # '''CTRL_NET_DEVICE=[e1000|rtl8139|virtio-net-pci]''' - Set the type of dedicated NIC for internal network (Controller-Client) interconnection.
+# '''CLIENT1_USB_DEV''', '''CLIENT2_USB_DEV''' - Attaches an image to the client's machine as a usb device. The image can be in any supported Qemu format.
 # '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', '''CLIENT2_EXTRA''' - Variables used for extra VM settings, like CD-ROM attachment, alternate BIOS image path, etc.
 # '''SHARE_ON_HOST''' - A directory on the host machine, that will be available as a Samba share on the HCK Controller and '''can''' be made available on the HCK Clients as well, by placing a file named '''USE_SHARE''' in it. The default location is: '''VirtHCK/SMB_SHARE'''. Setting '''SHARE_ON_HOST''' to '''false''' will disable the SMB share on both the Controller and the Clients.
 #* Before testing a network device, please make sure that the SMB share is '''disabled''' on the Clients: if a file named '''USE_SHARE''' was present in this directory, delete it, and shut down the Clients (do not reboot - actually shut them down). When the clients will boot again (by auto spawning or manually) the share will not be available on them (but will be on the Controller).
