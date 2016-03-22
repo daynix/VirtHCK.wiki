@@ -22,20 +22,21 @@ physical).
 
 === VirtHCK Initial Setup ===
 
-# Clone VirtHCK to your home directory:
+# Clone VirtHCK and enter its directory:
 #:<code>git clone https://github.com/daynix/VirtHCK.git</code>
+#:<code>cd VirtHCK</code>
 # Create a QEMU VM image for the HCK Controller:
-#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-Controller-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK-Controller-<OS NAME>.qcow2 500G</code>
 # Create two QEMU VM images for the HCK Clients:
-#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-CL1-<OS NAME>.qcow2 500G</code>
-#:<code>qemu-img create -f qcow2 VirtHCK/images/HCK-CL2-<OS NAME>.qcow2 500G</code>
-# Update the '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', and '''CLIENT2_IMAGE''' variables in '''VirtHCK/hck_setup.cfg'''.
+#:<code>qemu-img create -f qcow2 images/HCK-CL1-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK-CL2-<OS NAME>.qcow2 500G</code>
+# Update the '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', and '''CLIENT2_IMAGE''' variables in '''hck_setup.cfg'''.
 # Update the '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', and '''CLIENT2_EXTRA''' variables with the paths to the Windows installation DVD ISO (can be the same path for all).
 #* Do not forget to comment these variables after the installation is done!
-# Modify additional parameters in '''VirtHCK/hck_setup.cfg''', as needed. Refer to their description [https://github.com/daynix/VirtHCK/wiki/Home/#VirtHCKhck_setupcfg '''below'''].
+# Modify additional parameters in '''hck_setup.cfg''', as needed. Refer to their description [https://github.com/daynix/VirtHCK/wiki/Home/#VirtHCKhck_setupcfg '''below'''].
 #* Pay attention that the value of '''WORLD_BR_NAME''' corresponds to the bridge name on your machine.
 #* Also, if several VirtHCK setups are to be used, make sure that the '''UNIQUE_ID''' is truly unique.
-# Run VirtHCK Setup by: '''sudo ./VirtHCK/hck.sh'''.
+# Run the VirtHCK Setup by: '''sudo ./hck.sh'''.
 # Connect to the machines' display using VNC or Spice (the correct port will be shown in the summary on screen), and install Windows, as usual.
 # Prepare the machines for HCK Controller/Studio/Clients installation, and install them.
 #* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see the corresponding documentation there.
@@ -51,10 +52,10 @@ physical).
 
 === Scripts' Description ===
 
-====VirtHCK/hck.sh====
+====hck.sh====
 
 * Usage:
-*:<code>VirtHCK/hck.sh [ st | c1 | c2 ] [ c1 | c2] [ c2 ]</code>
+*:<code>hck.sh [ st | c1 | c2 ] [ c1 | c2] [ c2 ]</code>
 
 This is the main script for VirtHCK environment start up. It starts the
 Controller, and the two Client VMs. When started, the current VirtHCK
@@ -72,7 +73,7 @@ terminate the setup) press '''enter''' in the terminal window where
 '''hck.sh''' was run, and this will keep the machines off when they are turned
 off.
 
-====VirtHCK/hck_setup.cfg====
+====hck_setup.cfg====
 
 This is the VirtHCK Setup Configuration File, required by scripts for
 environment configuration and VM startup parameters. It should be configured
@@ -103,33 +104,33 @@ accordingly to required HCK setup.
 # '''SHARE_ON_HOST''' - A directory on the host machine, that will be available as a Samba share on the HCK Controller and '''can''' be made available on the HCK Clients as well, by placing a file named '''USE_SHARE''' in it. The default location is: '''VirtHCK/SMB_SHARE'''. Setting '''SHARE_ON_HOST''' to '''false''' will disable the SMB share on both the Controller and the Clients.
 #* Before testing a network device, please make sure that the SMB share is '''disabled''' on the Clients: if a file named '''USE_SHARE''' was present in this directory, delete it, and shut down the Clients (do not reboot - actually shut them down). When the clients will boot again (by auto spawning or manually) the share will not be available on them (but will be on the Controller).
 
-====VirtHCK/run_hck_studio.sh====
+====run_hck_studio.sh====
 
 This script is executed from '''hck.sh''', and starts up the Controller
 (Studio) VM, which is configured according to the settings from
 '''hck_setup.cfg'''.
 
-====VirtHCK/run_hck_client.sh====
+====run_hck_client.sh====
 
 This script is executed from '''hck.sh''', and starts up Client VMs, which
 are configured according to the settings from '''hck_setup.cfg'''.
 
-====VirtHCK/hck_ctrl_bridge_ifup.sh====
+====hck_ctrl_bridge_ifup.sh====
 
 This script is executed by QEMU, it creates a virtual network bridge on the
 host, for the Controller-Client interconnection.
 
-====VirtHCK/hck_test_bridge_ifup.sh====
+====hck_test_bridge_ifup.sh====
 
 This script is executed by QEMU, it creates a virtual network bridge on the
 host, for the NIC under test.
 
-====VirtHCK/hck_world_bridge_ifup.sh====
+====hck_world_bridge_ifup.sh====
 
 This script is executed by QEMU, it creates a virtual network bridge on the
 host, for the VMs to connect to the Internet.
 
-====VirtHCK/guest_tools/run_hck_studio.bat====
+====guest_tools/run_hck_studio.bat====
 
 This script should be executed on the HCK Controller, to start the HCK Studio.
 It disconnects the Controller from the Internet before the HCK Studio is run,
@@ -137,14 +138,14 @@ and connects it again after the Studio closed.
 Update the adapter name parameter accordingly to the interface name of the
 outbound NIC on the Controller.
 
-====VirtHCK/guest_tools/enable_world_network.bat====
+====guest_tools/enable_world_network.bat====
 
 This script could be executed on the Controller in order to enable Internet
 connection during the HCK Studio run.
 Update the adapter name parameter accordingly to the interface name of the
 outbound NIC on the Controller.
 
-====VirtHCK/guest_tools/install_cert.bat====
+====guest_tools/install_cert.bat====
 
 * Usage:
 *:<code>install_cert.bat TestCert.cer</code>
