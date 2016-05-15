@@ -33,6 +33,9 @@ physical).
 # Update the '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', and '''CLIENT2_IMAGE''' variables in '''hck_setup.cfg'''.
 # Update the '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', and '''CLIENT2_EXTRA''' variables with the paths to the Windows installation DVD ISO (can be the same path for all).
 #* Do not forget to comment these variables after the installation is done!
+# Turn on the installation options in '''hck_setup.cfg''':
+#* Set '''UNSAFE_CACHE''' to '''on''' for faster VM installation.
+#* Set '''CLIENT_WORLD_ACCESS''' to '''on''' to enable the activation of Windows on the client machines.
 # Modify additional parameters in '''hck_setup.cfg''', as needed. Refer to their description [https://github.com/daynix/VirtHCK/wiki/Home/#VirtHCKhck_setupcfg '''below'''].
 #* Pay attention that the value of '''WORLD_BR_NAME''' corresponds to the bridge name on your machine.
 #* Also, if several VirtHCK setups are to be used, make sure that the '''UNIQUE_ID''' is truly unique.
@@ -41,6 +44,7 @@ physical).
 # Prepare the machines for HCK Controller/Studio/Clients installation, and install them.
 #* This step can be automated using the scripts available in [https://github.com/daynix/VirtHCK/tree/master/guest_tools/KitAutosetup '''guest_tools/KitAutosetup'''] - see the corresponding documentation there.
 #* Or, it can be performed manually, as described in [https://github.com/daynix/VirtHCK/wiki/Home/#Checklist_for_a_New_Controller_VM '''Checklist for a New Controller VM'''] and in [https://github.com/daynix/VirtHCK/wiki/Home/#Checklist_for_a_New_Client_VM '''Checklist for a New Client VM'''].
+# Turn the installation options ('''UNSAFE_CACHE''', '''CLIENT_WORLD_ACCESS''') to '''off'''. '''This is important, as otherwise the images can get corrupted and the external network traffic can get contaminated!'''
 # For additional information on HCK, please refer to [http://msdn.microsoft.com/en-us/library/windows/hardware/jj123537.aspx '''Microsoft's documentation'''].
 
 === Directory Tree ===
@@ -204,10 +208,6 @@ host machine. For more information, please read the documentation of
 [https://github.com/daynix/VirtHCK/tree/master/guest_tools/RemoteHCK '''RemoteHCK'''].
 
 === Test Requirements and Recommendations ===
-
-====Fast Installation====
-
-* '''UNSAFE_CACHE''' can be set to '''on''' in '''hck_setup.cfg''' for faster VM installation '''ONLY'''. Do not forget to set it to '''off''' after the installation, '''or the VM images may become corrupted!'''
 
 ====Storage Tests====
 
