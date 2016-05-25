@@ -212,7 +212,7 @@ host machine. For more information, please read the documentation of
 ====Storage Tests====
 
 * The HCK Client images should be at least 30 GB in size.
-* The HCK "Crashdump Support Test" requires Client VM Internet connection in order to load the debug symbols from [http://msdl.microsoft.com/download/symbols '''Microsoft's Symbol Server''']. It can be enabled manually, in the '''run_hck_client.sh''' script. Do not forget to turn it off when done!
+* The HCK "Crashdump Support Test" requires Client VM Internet connection in order to load the debug symbols from [http://msdl.microsoft.com/download/symbols '''Microsoft's Symbol Server''']. It can be enabled manually, with the '''CLIENT_WORLD_ACCESS''' parameter in '''hck_setup.cfg'''. Do not forget to turn it off when done!
 * If "Disk Stress" and/or "Disk Verification" tests fail with performance counters warnings on the Client, update the registry performance counters' values: run the following in the command prompt, as the Administrator:
 *:<code>lodctr /r</code>
 *:<code>lodctr /q</code>
@@ -220,6 +220,7 @@ host machine. For more information, please read the documentation of
 
 === Troubleshooting ===
 
+* If the Controller machine freezes when starting the HCK Studio using the '''RunStudio.bat''' script (which is the only recommended way to run it) try using Qemu v2.6.0 or later.
 * The test logs can be found on the Client machines, in ''C:\WLK\JobsWorkingDir\WLKSvc.txt''.
 * In the case that a test fails with the message: "Waiting for computer to be assigned", make sure that the client is running with at least 4G RAM, and 4 cores. Also check the logs on the clients, for other possible causes.
 * If Windows crashes during tests that involve hibernation (S4), try to install MS updates [https://support.microsoft.com/en-us/kb/2823506 '''KB2823506'''] and [https://support.microsoft.com/en-us/kb/2822241 '''KB2822241''']. Or, run these tests with 3G or RAM.
