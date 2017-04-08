@@ -26,10 +26,10 @@ physical).
 #:<code>git clone https://github.com/daynix/VirtHCK.git</code>
 #:<code>cd VirtHCK</code>
 # Create a QEMU VM image for the HCK Controller:
-#:<code>qemu-img create -f qcow2 images/HCK-Studio-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK_Studio_<OS NAME>.qcow2 500G</code>
 # Create two QEMU VM images for the HCK Clients:
-#:<code>qemu-img create -f qcow2 images/HCK-CL1-<OS NAME>.qcow2 500G</code>
-#:<code>qemu-img create -f qcow2 images/HCK-CL2-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK_CL1_<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK_CL2_<OS NAME>.qcow2 500G</code>
 # Update the '''STUDIO_IMAGE''', '''CLIENT1_IMAGE''', and '''CLIENT2_IMAGE''' variables in '''hck_setup.cfg'''.
 # Update the '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', and '''CLIENT2_EXTRA''' variables with the paths to the Windows installation DVD ISO (can be the same path for all).
 #* Do not forget to comment these variables after the installation is done!
