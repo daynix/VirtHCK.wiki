@@ -26,7 +26,7 @@ physical).
 #:<code>git clone https://github.com/daynix/VirtHCK.git</code>
 #:<code>cd VirtHCK</code>
 # Create a QEMU VM image for the HCK Controller:
-#:<code>qemu-img create -f qcow2 images/HCK-Controller-<OS NAME>.qcow2 500G</code>
+#:<code>qemu-img create -f qcow2 images/HCK-Studio-<OS NAME>.qcow2 500G</code>
 # Create two QEMU VM images for the HCK Clients:
 #:<code>qemu-img create -f qcow2 images/HCK-CL1-<OS NAME>.qcow2 500G</code>
 #:<code>qemu-img create -f qcow2 images/HCK-CL2-<OS NAME>.qcow2 500G</code>
