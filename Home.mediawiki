@@ -236,3 +236,4 @@ host machine. For more information, please read the documentation of
 *:<code>bcdedit.exe /set groupaware off</code>
 *:<code>bcdedit.exe /deletevalue groupsize</code>
 *: After that, this test should pass '''after''' applying the latest HCK filters.
+* In case no device shows up on 'device manager' in HCK kit studio, uninstall both HCK clients (Windows Hardware Certification Kit Client) and reinstall from \\HCK-STUDIO\HCKInstall\Client\setup.exe
