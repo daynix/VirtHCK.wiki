@@ -209,6 +209,12 @@ host machine. For more information, please read the documentation of
 
 === Test Requirements and Recommendations ===
 
+====File System Testing Prerequisites====
+In storage devices tests requires to create additional partitions: [
+https://docs.microsoft.com/en-us/windows-hardware/test/hlk/testref/file-system-testing-prerequisites '''File System Testing Prerequisites'''].
+You can create these partitions on the fly with [https://github.com/daynix/VirtHCK/tree/master/guest_tools/StorageAutoPartition '''StorageAutoPartition'''] script or provide a pre made image and configure it on '''hck_setup.cfg''' on '''FILESYSTEM_TESTS_IMAGE'''
+
+
 ====Storage Tests====
 
 * The HCK Client images should be at least 30 GB in size.
