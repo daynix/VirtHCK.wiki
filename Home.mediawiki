@@ -210,7 +210,11 @@ host machine. For more information, please read the documentation of
 === Test Requirements and Recommendations ===
 
 ====ivshmem====
-To run Ivshmem tests, you need to install ivshmem-server on the host side,if available install '''ivshmem-tools''' package , otherwise compile '''ivshmem-server''' from [https://github.com/qemu/qemu '''QEMU Source'''], when compiled from source make sure the right '''ivshmem-server''' path is configured on '''hck_setup.cfg''' at '''IVSHMEM_SERVER_BIN'''
+To run Ivshmem tests, you need to install ivshmem-server on the host side:
+
+on fedora or other RedHat distros run '''"sudo dnf install ivshmem-tools"'''
+
+on other distros compile [https://github.com/qemu/qemu '''QEMU'''], on build directory, executable name  '''ivshmem-server''' will be created, on the file '''hck_setup.cfg''' update '''IVSHMEM_SERVER_BIN''' value to '''ivshmem-server''' new build path.
 
 ====File System Testing Prerequisites====
 In storage devices tests requires to create additional partitions: [
