@@ -209,6 +209,9 @@ host machine. For more information, please read the documentation of
 
 === Test Requirements and Recommendations ===
 
+====ivshmem====
+To run Ivshmem tests, you need to install ivshmem-server on the host side,if available install '''ivshmem-tools''' package , otherwise compile '''ivshmem-server''' from [https://github.com/qemu/qemu '''QEMU Source'''], when compiled from source make sure the right '''ivshmem-server''' path is configured on '''hck_setup.cfg''' at '''IVSHMEM_SERVER_BIN'''
+
 ====File System Testing Prerequisites====
 In storage devices tests requires to create additional partitions: [
 https://docs.microsoft.com/en-us/windows-hardware/test/hlk/testref/file-system-testing-prerequisites '''File System Testing Prerequisites'''].
