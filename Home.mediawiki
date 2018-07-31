@@ -210,7 +210,9 @@ host machine. For more information, please read the documentation of
 === Test Requirements and Recommendations ===
 
 ====ivshmem====
-To run Ivshmem tests, you need to install ivshmem-server on the host side:
+Run ivshmem device only on QEMU version '''2.12.0''' or newer, on earlier versions a [https://github.com/qemu/qemu/commit/089fd80376196adc0274a53eb9729c3ef7ee5ae7 '''bug'''] in ivshmem caused QEMU to crash
+
+To run ivshmem tests, you need to install ivshmem-server on the host side:
 
 on fedora or other RedHat distros run '''"sudo dnf install ivshmem-tools"'''
 
