@@ -252,3 +252,10 @@ You can create these partitions on the fly with [https://github.com/daynix/VirtH
 *:<code>bcdedit.exe /deletevalue groupsize</code>
 *: After that, this test should pass '''after''' applying the latest HCK filters.
 * In case no device shows up on 'device manager' in HCK kit studio, uninstall both HCK clients (Windows Hardware Certification Kit Client) and reinstall from \\HCK-STUDIO\HCKInstall\Client\setup.exe
+* If you encounter the following error it is normal (netfilter is already disabled by default):
+```
+Disabling bridge-netfilter...
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-arptables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-ip6tables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+```
