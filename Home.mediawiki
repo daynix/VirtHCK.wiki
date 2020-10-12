@@ -107,6 +107,8 @@ accordingly to required HCK setup.
 # '''STUDIO_EXTRA''', '''CLIENT1_EXTRA''', '''CLIENT2_EXTRA''' - Variables used for extra VM settings, like CD-ROM attachment, alternate BIOS image path, etc.
 # '''SHARE_ON_HOST''' - A directory on the host machine, that will be available as a Samba share on the HCK Controller and '''can''' be made available on the HCK Clients as well, by placing a file named '''USE_SHARE''' in it. The default location is: '''VirtHCK/SMB_SHARE'''. Setting '''SHARE_ON_HOST''' to '''false''' will disable the SMB share on both the Controller and the Clients.
 #* Before testing a network device, please make sure that the SMB share is '''disabled''' on the Clients: if a file named '''USE_SHARE''' was present in this directory, delete it, and shut down the Clients (do not reboot - actually shut them down). When the clients will boot again (by auto spawning or manually) the share will not be available on them (but will be on the Controller).
+# '''vIOMMU''' - enable vIOMMU device.
+#* vIOMMU is supported for Virtio devices with Q35 machines only.
 
 ====run_hck_studio.sh====
 
